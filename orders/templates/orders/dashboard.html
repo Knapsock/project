@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+    .navbar {
+      background: #2c3e50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .navbar h1 {
+      margin: 0;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0px 4px 6px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .card h2 {
+      margin: 10px 0;
+    }
+    .card a {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 15px;
+      background: #3498db;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+    .card a:hover {
+      background: #2980b9;
+    }
+    .quick-actions {
+      margin-top: 20px;
+      text-align: center;
+    }
+    .quick-actions a {
+      display: inline-block;
+      margin: 10px;
+      padding: 10px 20px;
+      background: #3498db;
+      color: white;
+      border-radius: 5px;
+      text-decoration: none;
+    }
+    .quick-actions a:hover {
+      background: #2980b9;
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <h1>📊 E-commerce Dashboard</h1>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <h2>Products</h2>
+      <p>Manage your product catalog.</p>
+      <a href="/products/">View Products</a>
+    </div>
+    <div class="card">
+      <h2>Orders</h2>
+      <p>Track and manage customer orders.</p>
+      <a href="/orders/">View Orders</a>
+    </div>
+    <div class="card">
+      <h2>Reports</h2>
+      <p>Generate and download reports.</p>
+      <a href="#">Generate Report</a>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <a href="#">⚙️ System Settings</a>
+    <a href="#">👤 User Management</a>
+    <a href="#">🔗 Integration Hub</a>
+    <a href="#">❓ Support</a>
+  </div>
+</body>
+</html>

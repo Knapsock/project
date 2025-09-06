@@ -1,46 +1,17 @@
-<<<<<<< HEAD
 from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
-from django.http import HttpResponse
-
-# Simple homepage view
-def home(request):
-    return HttpResponse("<h1>Welcome to the E-commerce Site</h1><p>Go to <a href='/products/'>Products</a> or <a href='/orders/'>Orders</a></p>")
+from orders import views as order_views   # ✅ import dashboard
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('accounts/', include('accounts.urls')),   # if you have an accounts app
+    path('accounts/', include('accounts.urls')),   # accounts app
     path('products/', include('products.urls')),   # products app
     path('orders/', include('orders.urls')),       # orders app
-    path('', home, name='home'),                   # homepage route
+    path('', order_views.dashboard, name='home'),  # ✅ homepage → dashboard
 ]
 
 # Serve media files in development
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-=======
-"""
-URL configuration for ecommerce project.
-
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/5.2/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
-"""
-from django.contrib import admin
-from django.urls import path
-
-urlpatterns = [
-    path('admin/', admin.site.urls),
-]
->>>>>>> 842828f9b3cf56458c973db653249d203f1986e8
